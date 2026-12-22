@@ -1,0 +1,599 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==================== GÓI NGÔN NGỮ & FONT TIẾNG VIỆT ====================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% ==================== BỐ CỤC TRANG & HIỂN THỊ ====================
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% ==================== VẼ SƠ ĐỒ VECTOR (TIKZ) ====================
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% ==================== MÀU SẮC & ĐỊNH DẠNG ====================
+\definecolor{primaryBlue}{HTML}{1B4F72}
+\definecolor{lightBlue}{HTML}{EBF5FB}
+\definecolor{accentGreen}{HTML}{1E8449}
+\definecolor{lightGreen}{HTML}{EAFAF1}
+\definecolor{accentOrange}{HTML}{B9770E}
+\definecolor{lightOrange}{HTML}{FEF9E7}
+\definecolor{softGray}{HTML}{F4F6F7}
+\definecolor{borderGray}{HTML}{BDC3C7}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryBlue,
+    urlcolor=primaryBlue,
+    pdftitle={Bao cao Bai 1 - Nhom 9 - Phuc khao sua diem},
+    pdfauthor={Nhom 9 - IN4151}
+}
+
+\titleformat{\section}{\large\bfseries\color{primaryBlue}}{\thesection.}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{primaryBlue!90!black}}{\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\thesubsubsection.}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}IN4151 -- Xây dựng ứng dụng phân tán}
+\fancyhead[R]{\small\color{gray}Nhóm 9 -- Bài 1: Phân tích \& Phân mảnh dữ liệu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ==================== TRANG BÌA ====================
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2pt, primaryBlue]
+            ($(current page.north west)+(1.5cm,-1.5cm)$) rectangle
+            ($(current page.south east)+(-1.5cm,1.5cm)$);
+        \draw[line width=0.6pt, primaryBlue]
+            ($(current page.north west)+(1.7cm,-1.7cm)$) rectangle
+            ($(current page.south east)+(-1.7cm,1.7cm)$);
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.6cm}
+    {\large\bfseries TRƯỜNG ĐẠI HỌC ĐỒNG THÁP}\\[0.2cm]
+    {\normalsize\bfseries KHOA CÔNG NGHỆ VÀ KỸ THUẬT}\\[0.2cm]
+    \rule{6cm}{0.6pt}\\[1.5cm]
+
+    {\Large\bfseries BÁO CÁO BÀI TẬP LỚN -- BÀI 1}\\[0.4cm]
+    {\large\bfseries XÁC ĐỊNH BÀI TOÁN VÀ PHÂN MẢNH DỮ LIỆU}\\[1.2cm]
+
+    \fcolorbox{primaryBlue}{lightBlue}{%
+        \parbox{0.85\textwidth}{%
+            \centering
+            \vspace{0.4cm}
+            {\large\bfseries\color{primaryBlue} ĐỀ TÀI NHÓM 9: HỆ THỐNG PHÚC KHẢO, SỬA ĐIỂM}\\[0.25cm]
+            {\normalsize\itshape (Miền B: Quản lý học bạ học sinh các trường phổ thông tỉnh Đồng Tháp)}\\[0.2cm]
+            {\small Mô hình triển khai thực tế: 3 Trạm -- 3 Máy chủ SQL Server kết nối qua VPN}
+            \vspace{0.4cm}
+        }%
+    }\\[1.4cm]
+
+    \begin{tabular}{rl}
+        \textbf{Học phần:} & IN4151 -- Xây dựng ứng dụng phân tán \\
+        \textbf{Giảng viên hướng dẫn:} & ThS. Đinh Hữu Nhân \\
+        \textbf{Năm học:} & 2026 -- 2027 \\
+        \textbf{Nhóm thực hiện:} & Nhóm 9 (4 thành viên) \\
+    \end{tabular}\\[1.0cm]
+
+    \textbf{DANH SÁCH THÀNH VIÊN NHÓM 9}\\[0.3cm]
+    \begin{tabular}{|c|L{4.5cm}|C{2.4cm}|L{5.0cm}|}
+        \hline
+        
+        \textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Vai trò phụ trách} \\
+        \hline
+        1 & \textit{[Điền họ tên TV1]} & \textit{[MSSV]} & Nhóm trưởng -- Trạm 1 (Cao Lãnh/Sở), Phân mảnh, Tổng hợp báo cáo \\
+        \hline
+        2 & \textit{[Điền họ tên TV2]} & \textit{[MSSV]} & Trạm 2 (Sa Đéc), VPN, Linked Server, MSDTC, Giao tác phân tán \\
+        \hline
+        3 & \textit{[Điền họ tên TV3]} & \textit{[MSSV]} & Trạm 3 (Hồng Ngự), Nhân bản (Replication) và Đồng bộ \\
+        \hline
+        4 & \textit{[Điền họ tên TV4]} & \textit{[MSSV]} & Ứng dụng C\# (.NET 8) và Kịch bản kiểm thử (QA) \\
+        \hline
+    \end{tabular}
+
+    \vfill
+    {\normalsize\itshape Đồng Tháp, tháng 12 năm 2026}
+\end{titlepage}
+
+% ==================== MỤC LỤC ====================
+\tableofcontents
+\newpage
+
+% ==================== PHẦN 1 ====================
+\section{Mô tả bài toán, nghiệp vụ và chức năng hệ thống}
+
+\subsection{Nghiệp vụ nền (Miền B -- Quản lý học bạ THPT tỉnh Đồng Tháp)}
+Hệ thống phục vụ công tác quản lý học bạ học sinh các trường trung học phổ thông trên địa bàn tỉnh Đồng Tháp dưới sự quản lý chung của \textbf{Sở Giáo dục và Đào tạo (GD\&ĐT) tỉnh Đồng Tháp}. Do các trường phổ thông phân bố rộng khắp địa bàn tỉnh, dữ liệu học sinh, bảng điểm và quá trình xử lý học vụ được tổ chức phân tán theo \textbf{3 cụm khu vực (3 trạm)} gồm: \textbf{Cao Lãnh} (kiêm trụ sở Sở GD\&ĐT), \textbf{Sa Đéc} và \textbf{Hồng Ngự}.
+
+Mỗi cụm khu vực trực tiếp tiếp nhận, cập nhật và tra cứu hồ sơ học sinh cũng như bảng điểm của các trường thuộc cụm mình quản lý. Danh mục môn học được Sở GD\&ĐT ban hành thống nhất toàn tỉnh.
+
+\subsection{Nghiệp vụ riêng của Đề tài 9: Phúc khảo, sửa điểm}
+Sau khi công bố điểm kiểm tra học kỳ hoặc điểm tổng kết môn học, có \textbf{hai trường hợp dẫn đến nhu cầu thay đổi điểm}: (i) học sinh nộp \textbf{đơn phúc khảo} yêu cầu chấm lại bài thi (\texttt{PhucKhao}); và (ii) cán bộ/giáo vụ phát hiện sai sót do nhập nhầm điểm gốc nên lập phiếu \textbf{đề nghị sửa điểm} (\texttt{SuaDiemNhapSai}). Để kiểm soát chặt chẽ, \textbf{cả hai trường hợp đều phải đi qua cùng một quy trình phê duyệt thống nhất} trên bảng \texttt{DonPhucKhao}:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Tiếp nhận yêu cầu phúc khảo / sửa điểm:} Cán bộ học vụ tại trạm (\texttt{MaCBTiepNhan} tham chiếu \texttt{CanBo}) tiếp nhận hồ sơ, ghi nhận loại yêu cầu (\texttt{PhucKhao} hoặc \texttt{SuaDiemNhapSai}), điểm cũ, điểm đề nghị và lý do với trạng thái \texttt{ChoDuyet}.
+    \item \textbf{Phê duyệt và sửa điểm (Giao tác phân tán bắt buộc):}
+    \begin{itemize}[leftmargin=*, itemsep=1pt]
+        \item Nếu kết quả chấm lại không thay đổi điểm hoặc bị từ chối: trạm chỉ cập nhật trạng thái đơn sang \texttt{GiuNguyen} hoặc \texttt{TuChoi} (không sửa bảng điểm).
+        \item Nếu \textbf{có thay đổi điểm} (\texttt{DaDuyet}): hệ thống phải thực hiện đồng thời \textbf{hai thao tác ở hai nơi khác nhau} trong cùng một giao tác phân tán (cam kết 2 pha -- MSDTC):
+        \begin{enumerate}[leftmargin=*, itemsep=1pt]
+            \item Cập nhật điểm mới vào bảng \texttt{BangDiem} (\texttt{TrangThai = 'DaSuaDiem'}) và đổi trạng thái đơn phúc khảo sang \texttt{DaDuyet} tại \textbf{trạm địa phương}.
+            \item Ghi một bản ghi bất biến vào bảng \texttt{NhatKyPheDuyet} đặt tập trung tại \textbf{Sở GD\&ĐT (Trạm 1)}.
+        \end{enumerate}
+    \end{itemize}
+    \item \textbf{Quy tắc toàn vẹn không được vi phạm \& Cơ chế chống sửa điểm ngoài luồng:}
+    \begin{itemize}[leftmargin=*, itemsep=1pt]
+        \item \textit{``Không có điểm bị sửa mà thiếu nhật ký phê duyệt''} (và ngược lại, không tồn tại nhật ký phê duyệt nhưng điểm tại trạm chưa được cập nhật).
+        \item \textbf{Hai lớp bảo vệ chống đi đường vòng:} (a) Mọi thao tác cập nhật \texttt{BangDiem.DiemSo} bắt buộc thực hiện qua thủ tục \texttt{sp\_PheDuyetPhucKhao\_SuaDiem} (tài khoản ứng dụng không được cấp quyền \texttt{UPDATE} trực tiếp lên cột điểm); (b) Chạy truy vấn đối soát định kỳ giữa các dòng \texttt{BangDiem} (\texttt{DaSuaDiem}) và \texttt{DonPhucKhao} (\texttt{DaDuyet}) ở 3 trạm với \texttt{NhatKyPheDuyet} tại Sở.
+        \item Một đơn phúc khảo/sửa điểm chỉ được phê duyệt tối đa \textbf{một lần} (khóa \texttt{UPDLOCK, HOLDLOCK} tại trạm kết hợp ràng buộc \texttt{UNIQUE(MaDon)} tại Sở để chống hai người duyệt trùng đồng thời).
+        \item \textbf{Định lý CAP:} Khi mất kết nối tới Sở GD\&ĐT, các trạm địa phương tạm ngừng chức năng phê duyệt sửa điểm (chọn \textbf{Nhất quán -- C} thay vì Sẵn sàng -- A); các nghiệp vụ cục bộ khác (xem/thêm học sinh, tiếp nhận đơn chờ duyệt) vẫn hoạt động bình thường.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Các chức năng chính của hệ thống}
+Hệ thống cung cấp \textbf{6 chức năng chính} (vượt mức tối thiểu 5 chức năng theo yêu cầu đề bài):
+
+\begin{table}[H]
+\centering
+\caption{Danh sách chức năng chính của hệ thống Phúc khảo, sửa điểm}
+\begin{tabularx}{\textwidth}{|C{0.7cm}|L{3.5cm}|Y|L{2.8cm}|}
+\hline
+
+\textbf{STT} & \textbf{Tên chức năng} & \textbf{Mô tả xử lý} & \textbf{Phạm vi dữ liệu} \\
+\hline
+1 & Đăng nhập theo trạm & Người dùng chọn cụm trường làm việc (Cao Lãnh/Sở, Sa Đéc, Hồng Ngự); ứng dụng kiểm tra kết nối và xác định ngữ cảnh trạm cục bộ. & Cục bộ tại trạm đăng nhập \\
+\hline
+2 & Quản lý hồ sơ học sinh và bảng điểm cục bộ & Xem, thêm, sửa, xóa học sinh (tự ghép 2 mảnh dọc thông tin học vụ và liên hệ), tra cứu bảng điểm học sinh thuộc cụm quản lý. Mã tự sinh kèm tiền tố trạm. & Cục bộ tại trạm \\
+\hline
+3 & Quản lý và đồng bộ danh mục môn học & Sở GD\&ĐT thêm/sửa danh mục môn học gốc (\texttt{MonHoc}); hệ thống tự động nhân bản (Transactional Replication) xuống Sa Đéc và Hồng Ngự. & Từ Sở $\rightarrow$ 3 trạm \\
+\hline
+4 & Tiếp nhận và tra cứu đơn phúc khảo / sửa điểm & Tạo yêu cầu mới tại trạm (chọn loại \texttt{PhucKhao} hoặc \texttt{SuaDiemNhapSai}, gắn cán bộ tiếp nhận), lọc theo trạng thái (\texttt{ChoDuyet}, \texttt{DaDuyet}, \texttt{GiuNguyen}, \texttt{TuChoi}). & Cục bộ tại trạm \\
+\hline
+5 & \textbf{Phê duyệt phúc khảo và sửa điểm (2PC)} & Giao tác phân tán: khóa đơn phúc khảo, sửa điểm trong \texttt{BangDiem} tại trạm, đổi trạng thái đơn và ghi \texttt{NhatKyPheDuyet} tại Sở. Có chế độ giả lập lỗi để kiểm chứng rollback. & Liên trạm (Trạm $\leftrightarrow$ Sở) \\
+\hline
+6 & Tra cứu, thống kê toàn tỉnh và đối soát nhất quán & Tìm kiếm học sinh/đơn phúc khảo toàn tỉnh (truy vấn song song 3 trạm, chịu lỗi khi 1 trạm ngắt kết nối); đối soát 100\% đơn đã duyệt với nhật ký tại Sở. & Toàn tỉnh (3 trạm) \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ==================== PHẦN 2 ====================
+\section{Lựa chọn 3 trạm và phân công nhiệm vụ từng trạm}
+
+Xuất phát từ câu hỏi định hướng: \textit{``Trạm nào tạo ra và sử dụng dữ liệu này nhiều nhất?''}, dữ liệu học sinh, bảng điểm và đơn phúc khảo được tạo ra và truy xuất chủ yếu tại cụm trường nơi học sinh theo học; trong khi danh mục môn học do Sở ban hành và nhật ký phê duyệt sửa điểm cần được Sở giám sát tập trung.
+
+Hệ thống được triển khai thực tế trên \textbf{3 máy tính thật} (3 SQL Server Developer instance riêng biệt) kết nối qua \textbf{mạng cục bộ LAN/VPN} (công cụ VPN cụ thể sẽ được chốt và cấu hình chi tiết ở Bài 2):
+
+\begin{table}[H]
+\centering
+\caption{Vai trò và nhiệm vụ của 3 trạm phân tán}
+\begin{tabularx}{\textwidth}{|L{2.8cm}|C{2.4cm}|Y|}
+\hline
+
+\textbf{Trạm / Địa bàn} & \textbf{Máy chủ / Instance} & \textbf{Nhiệm vụ và trách nhiệm chính} \\
+\hline
+\textbf{Trạm 1 (CL)} \newline Cao Lãnh kiêm \textbf{Sở GD\&ĐT} (Trụ sở) & \texttt{TRAM1-CL\textbackslash CL} \newline (Cổng 1433) &
+\begin{itemize}[leftmargin=*, nosep]
+    \item Quản lý hồ sơ học sinh, bảng điểm, đơn phúc khảo cụm Cao Lãnh.
+    \item Giữ \textbf{bảng gốc \texttt{MonHoc}} và đóng vai trò \textbf{Publisher/Distributor} nhân bản môn học xuống Trạm 2 và Trạm 3.
+    \item Giữ \textbf{bảng tập trung \texttt{NhatKyPheDuyet}} của toàn tỉnh, cung cấp thủ tục ghi nhật ký và kiểm tra đối soát nhất quán toàn hệ thống.
+\end{itemize} \\
+\hline
+\textbf{Trạm 2 (SD)} \newline Cụm trường Sa Đéc & \texttt{TRAM2-SD\textbackslash SD} \newline (Cổng 1433) &
+\begin{itemize}[leftmargin=*, nosep]
+    \item Quản lý hồ sơ học sinh, bảng điểm, đơn phúc khảo cụm Sa Đéc.
+    \item Nhận bản sao đồng bộ \texttt{MonHoc} từ Sở (Subscriber).
+    \item Thực thi giao tác phân tán phê duyệt sửa điểm (cập nhật cục bộ + ghi nhật ký sang Trạm 1 qua \texttt{LINK\_CL} và MSDTC).
+\end{itemize} \\
+\hline
+\textbf{Trạm 3 (HN)} \newline Cụm trường Hồng Ngự & \texttt{TRAM3-HN\textbackslash HN} \newline (Cổng 1433) &
+\begin{itemize}[leftmargin=*, nosep]
+    \item Quản lý hồ sơ học sinh, bảng điểm, đơn phúc khảo cụm Hồng Ngự.
+    \item Nhận bản sao đồng bộ \texttt{MonHoc} từ Sở (Subscriber).
+    \item Thực thi giao tác phân tán phê duyệt sửa điểm liên kết với Sở và phục vụ truy vấn tổng hợp toàn tỉnh.
+\end{itemize} \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ==================== PHẦN 3 ====================
+\section{Lược đồ quan hệ toàn cục}
+
+\subsection{Đặc tả chi tiết 7 bảng (Khóa chính, Khóa ngoại, Ràng buộc)}
+Lược đồ toàn cục gồm \textbf{7 bảng} (đáp ứng yêu cầu tối thiểu 6 bảng). Để đảm bảo 3 trạm thêm dữ liệu độc lập không bao giờ trùng khóa chính toàn cục, các bảng phân mảnh đều áp dụng \textbf{quy ước tiền tố mã trạm} (\texttt{CL}, \texttt{SD}, \texttt{HN}), ví dụ: \texttt{CLHS0001}, \texttt{SDPK0001}, \texttt{HNBD0001}.
+
+{\small
+\begin{longtable}{|L{3.1cm}|L{2.7cm}|L{2.6cm}|L{6.0cm}|}
+\caption{Đặc tả các bảng trong lược đồ quan hệ toàn cục} \\
+\hline
+
+\textbf{Tên bảng} & \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa \& Ràng buộc toàn vẹn} \\
+\hline
+\endfirsthead
+\hline
+
+\textbf{Tên bảng} & \textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Khóa \& Ràng buộc toàn vẹn} \\
+\hline
+\endhead
+
+\multirow{4}{*}{\textbf{TruongHoc}}
+& \underline{MaTruong} & \texttt{VARCHAR(10)} & \textbf{PK} (vd: \texttt{CLTH01}, \texttt{SDTH01}) \\
+& TenTruong & \texttt{NVARCHAR(100)} & \texttt{NOT NULL} \\
+& DiaChi & \texttt{NVARCHAR(200)} & \\
+& MaTram & \texttt{CHAR(2)} & \texttt{NOT NULL}, \texttt{CHECK (MaTram IN ('CL','SD','HN'))} \\
+\hline
+
+\multirow{3}{*}{\textbf{MonHoc}}
+& \underline{MaMon} & \texttt{VARCHAR(10)} & \textbf{PK} (vd: \texttt{TOAN}, \texttt{VAN}, \texttt{ANH}) \\
+& TenMon & \texttt{NVARCHAR(80)} & \texttt{NOT NULL} \\
+& HeSo & \texttt{INT} & \texttt{NOT NULL}, \texttt{CHECK (HeSo IN (1, 2))} \\
+\hline
+
+\multirow{4}{*}{\textbf{CanBo}}
+& \underline{MaCB} & \texttt{VARCHAR(10)} & \textbf{PK} (vd: \texttt{CLCB01}, \texttt{SDCB01}) \\
+& HoTen & \texttt{NVARCHAR(80)} & \texttt{NOT NULL} \\
+& ChucVu & \texttt{NVARCHAR(60)} & \texttt{NOT NULL} (Giáo vụ, Hiệu phó, Chuyên viên Sở) \\
+& MaTram & \texttt{CHAR(2)} & \texttt{NOT NULL}, \texttt{CHECK (MaTram IN ('CL','SD','HN'))} \\
+\hline
+
+\multirow{9}{*}{\textbf{HocSinh}}
+& \underline{MaHS} & \texttt{VARCHAR(12)} & \textbf{PK} (vd: \texttt{CLHS0001}, \texttt{SDHS0001}) \\
+& HoTen & \texttt{NVARCHAR(80)} & \texttt{NOT NULL} \\
+& NgaySinh & \texttt{DATE} & \texttt{NOT NULL} \\
+& GioiTinh & \texttt{NVARCHAR(5)} & \texttt{CHECK (GioiTinh IN (N'Nam', N'Nữ'))} \\
+& MaTruong & \texttt{VARCHAR(10)} & \textbf{FK} $\rightarrow$ \texttt{TruongHoc(MaTruong)} \\
+& CCCD & \texttt{VARCHAR(15)} & \texttt{UNIQUE} tại trạm \\
+& SoDienThoaiPH & \texttt{VARCHAR(15)} & Số điện thoại phụ huynh \\
+& DiaChi & \texttt{NVARCHAR(200)} & Địa chỉ cư trú \\
+& MaTram & \texttt{CHAR(2)} & \texttt{NOT NULL}, \texttt{CHECK (MaTram IN ('CL','SD','HN'))} \\
+\hline
+
+\multirow{8}{*}{\textbf{BangDiem}}
+& \underline{MaDiem} & \texttt{VARCHAR(14)} & \textbf{PK} (vd: \texttt{CLBD0001}, \texttt{SDBD0001}) \\
+& MaHS & \texttt{VARCHAR(12)} & \textbf{FK} $\rightarrow$ \texttt{HocSinh(MaHS)} \\
+& MaMon & \texttt{VARCHAR(10)} & \textbf{FK} $\rightarrow$ \texttt{MonHoc(MaMon)} \\
+& NamHoc & \texttt{VARCHAR(9)} & \texttt{NOT NULL} (vd: \texttt{2026-2027}) \\
+& HocKy & \texttt{TINYINT} & \texttt{CHECK (HocKy IN (1, 2))} \\
+& DiemSo & \texttt{DECIMAL(4,2)} & \texttt{CHECK (DiemSo BETWEEN 0 AND 10)} \\
+& TrangThai & \texttt{NVARCHAR(20)} & \texttt{DEFAULT N'Goc'} (\texttt{Goc}, \texttt{DaSuaDiem}) \\
+& MaTram & \texttt{CHAR(2)} & \texttt{NOT NULL}, \texttt{CHECK (MaTram = ...)} \\
+\hline
+
+\multirow{11}{*}{\textbf{DonPhucKhao}}
+& \underline{MaDon} & \texttt{VARCHAR(14)} & \textbf{PK} (vd: \texttt{CLPK0001}, \texttt{SDPK0001}) \\
+& MaDiem & \texttt{VARCHAR(14)} & \textbf{FK} $\rightarrow$ \texttt{BangDiem(MaDiem)} \\
+& MaHS & \texttt{VARCHAR(12)} & \textbf{FK} $\rightarrow$ \texttt{HocSinh(MaHS)} \\
+& MaCBTiepNhan & \texttt{VARCHAR(10)} & \textbf{FK} $\rightarrow$ \texttt{CanBo(MaCB)} (cán bộ tiếp nhận) \\
+& LoaiYeuCau & \texttt{NVARCHAR(20)} & \texttt{CHECK (LoaiYeuCau IN (N'PhucKhao', N'SuaDiemNhapSai'))} \\
+& DiemCu & \texttt{DECIMAL(4,2)} & \texttt{NOT NULL} \\
+& DiemDeNghi & \texttt{DECIMAL(4,2)} & \texttt{CHECK (DiemDeNghi BETWEEN 0 AND 10)} \\
+& LyDo & \texttt{NVARCHAR(250)} & \texttt{NOT NULL} \\
+& NgayNop & \texttt{DATETIME} & \texttt{DEFAULT GETDATE()} \\
+& TrangThai & \texttt{NVARCHAR(20)} & \texttt{CHECK (TrangThai IN (N'ChoDuyet', N'DaDuyet', N'GiuNguyen', N'TuChoi'))} \\
+& MaTram & \texttt{CHAR(2)} & \texttt{NOT NULL}, \texttt{CHECK (MaTram = ...)} \\
+\hline
+
+\multirow{9}{*}{\textbf{NhatKyPheDuyet}}
+& \underline{MaNK} & \texttt{INT IDENTITY} & \textbf{PK} (tự tăng duy nhất tại Sở GD\&ĐT) \\
+& MaDon & \texttt{VARCHAR(14)} & \texttt{NOT NULL, UNIQUE} (chống duyệt trùng 2 lần) \\
+& MaDiem & \texttt{VARCHAR(14)} & \texttt{NOT NULL} \\
+& MaTram & \texttt{CHAR(2)} & \texttt{NOT NULL}, \texttt{CHECK (MaTram IN ('CL','SD','HN'))} \\
+& DiemCu & \texttt{DECIMAL(4,2)} & \texttt{NOT NULL} \\
+& DiemMoi & \texttt{DECIMAL(4,2)} & \texttt{CHECK (DiemMoi BETWEEN 0 AND 10)} \\
+& NguoiPheDuyet & \texttt{NVARCHAR(80)} & \texttt{NOT NULL} \\
+& NgayPheDuyet & \texttt{DATETIME} & \texttt{DEFAULT GETDATE()} \\
+& GhiChu & \texttt{NVARCHAR(250)} & Ghi chú quyết định phê duyệt \\
+\hline
+\end{longtable}
+}
+
+\subsection{Sơ đồ lược đồ quan hệ toàn cục}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    tablebox/.style={
+        rectangle, draw=primaryBlue, thick, rounded corners=2pt,
+        fill=white, text width=3.9cm, align=left, font=\scriptsize,
+        inner sep=4pt
+    },
+    hdr/.style={fill=primaryBlue, text=white, font=\scriptsize\bfseries},
+    rel/.style={-{Stealth[length=2.2mm]}, thick, primaryBlue!80!black}
+]
+    % Hàng 1
+    \node[tablebox] (truong) at (0, 4.4) {
+        \textbf{\color{primaryBlue}TruongHoc}\\[-1pt]
+        \rule{3.8cm}{0.3pt}\\
+        \underline{MaTruong} (PK)\\
+        TenTruong, DiaChi\\
+        MaTram
+    };
+
+    \node[tablebox] (hs) at (5.3, 4.4) {
+        \textbf{\color{primaryBlue}HocSinh}\\[-1pt]
+        \rule{3.8cm}{0.3pt}\\
+        \underline{MaHS} (PK)\\
+        HoTen, NgaySinh, GioiTinh\\
+        MaTruong (FK), MaTram\\
+        CCCD, SoDienThoaiPH, DiaChi
+    };
+
+    \node[tablebox] (cb) at (10.6, 4.4) {
+        \textbf{\color{primaryBlue}CanBo}\\[-1pt]
+        \rule{3.8cm}{0.3pt}\\
+        \underline{MaCB} (PK)\\
+        HoTen, ChucVu\\
+        MaTram
+    };
+
+    % Hàng 2
+    \node[tablebox] (mon) at (0, 1.0) {
+        \textbf{\color{accentGreen}MonHoc (Nhân bản)}\\[-1pt]
+        \rule{3.8cm}{0.3pt}\\
+        \underline{MaMon} (PK)\\
+        TenMon, HeSo
+    };
+
+    \node[tablebox] (diem) at (5.3, 1.0) {
+        \textbf{\color{primaryBlue}BangDiem}\\[-1pt]
+        \rule{3.8cm}{0.3pt}\\
+        \underline{MaDiem} (PK)\\
+        MaHS (FK), MaMon (FK)\\
+        NamHoc, HocKy, DiemSo\\
+        TrangThai, MaTram
+    };
+
+    \node[tablebox] (don) at (10.6, 1.0) {
+        \textbf{\color{primaryBlue}DonPhucKhao}\\[-1pt]
+        \rule{3.8cm}{0.3pt}\\
+        \underline{MaDon} (PK)\\
+        MaDiem (FK), MaHS (FK)\\
+        MaCBTiepNhan (FK), LoaiYeuCau\\
+        DiemCu, DiemDeNghi, LyDo\\
+        NgayNop, TrangThai, MaTram
+    };
+
+    % Hàng 3
+    \node[tablebox, draw=accentOrange, fill=lightOrange, text width=5.6cm] (nk) at (7.95, -2.1) {
+        \textbf{\color{accentOrange}NhatKyPheDuyet (Tập trung tại Sở GD\&ĐT)}\\[-1pt]
+        \rule{5.5cm}{0.3pt}\\
+        \underline{MaNK} (PK), MaDon (UNIQUE), MaDiem, MaTram\\
+        DiemCu, DiemMoi, NguoiPheDuyet, NgayPheDuyet, GhiChu
+    };
+
+    % Mối quan hệ FK
+    \draw[rel] (hs.west) -- node[above, font=\tiny]{N -- 1} (truong.east);
+    \draw[rel] (diem.north) -- node[right, font=\tiny]{N -- 1} (hs.south);
+    \draw[rel] (diem.west) -- node[above, font=\tiny]{N -- 1} (mon.east);
+    \draw[rel] (don.west) -- node[above, font=\tiny]{N -- 1} (diem.east);
+    \draw[rel] (don.north west) -- node[above right, font=\tiny, pos=0.45]{N -- 1} (hs.south east);
+    \draw[rel] (don.north) -- node[right, font=\tiny]{N -- 1} (cb.south);
+    \draw[rel, dashed, accentOrange] (nk.north east) -- node[right, font=\tiny, text=accentOrange]{1 -- 1 (Liên trạm / 2PC)} (don.south);
+\end{tikzpicture}
+\caption{Sơ đồ lược đồ quan hệ toàn cục (7 bảng) của hệ thống Phúc khảo, sửa điểm}
+\end{figure}
+
+% ==================== PHẦN 4 ====================
+\section{Phân mảnh dữ liệu, Biểu thức đại số quan hệ và Chứng minh 3 tiêu chí}
+
+Thiết kế áp dụng đầy đủ cả \textbf{3 kỹ thuật phân mảnh} (ngang nguyên thủy, ngang dẫn xuất, dọc), kết hợp \textbf{nhân bản toàn phần} và \textbf{đặt tập trung tại Sở}.
+
+\subsection{Phân mảnh ngang nguyên thủy (Primary Horizontal Fragmentation)}
+Áp dụng cho các bảng \texttt{TruongHoc}, \texttt{CanBo} và \texttt{HocSinh} dựa trên tập vị từ sơ cấp $P = \{p_1, p_2, p_3\}$ đầy đủ và tối tiểu trên thuộc tính \texttt{MaTram}:
+\[
+p_1 : \text{MaTram} = \text{'CL'}, \qquad p_2 : \text{MaTram} = \text{'SD'}, \qquad p_3 : \text{MaTram} = \text{'HN'}
+\]
+
+Biểu thức đại số quan hệ cho từng mảnh:
+\begin{align*}
+TruongHoc_i &= \sigma_{\text{MaTram} = i}(TruongHoc), \quad i \in \{\text{'CL'}, \text{'SD'}, \text{'HN'}\} \\
+CanBo_i     &= \sigma_{\text{MaTram} = i}(CanBo),     \quad i \in \{\text{'CL'}, \text{'SD'}, \text{'HN'}\} \\
+HocSinh_i   &= \sigma_{\text{MaTram} = i}(HocSinh),   \quad i \in \{\text{'CL'}, \text{'SD'}, \text{'HN'}\}
+\end{align*}
+
+\subsection{Phân mảnh dọc (Vertical Fragmentation)}
+Áp dụng trên từng mảnh ngang $HocSinh_i$ ($i \in \{\text{'CL'}, \text{'SD'}, \text{'HN'}\}$) nhằm tách nhóm thuộc tính \textbf{học vụ} (được truy vấn liên tục khi xem điểm, lập đơn phúc khảo, thống kê) khỏi nhóm thuộc tính \textbf{liên hệ/nhạy cảm} (CCCD, số điện thoại phụ huynh, địa chỉ -- ít truy cập hơn và cần kiểm soát bảo mật). Cả hai mảnh giữ chung khóa chính \texttt{MaHS} (và \texttt{MaTram} phục vụ kiểm tra ràng buộc \texttt{CHECK}):
+\begin{align*}
+HocSinh\_HocVu_i  &= \pi_{\text{MaHS, HoTen, NgaySinh, GioiTinh, MaTruong, MaTram}}(HocSinh_i) \\
+HocSinh\_LienHe_i &= \pi_{\text{MaHS, CCCD, SoDienThoaiPH, DiaChi, MaTram}}(HocSinh_i)
+\end{align*}
+
+\subsection{Phân mảnh ngang dẫn xuất (Derived Horizontal Fragmentation)}
+Để đảm bảo tính \textbf{địa phương hóa dữ liệu} (tránh phép kết nối qua mạng khi xem bảng điểm và xử lý phúc khảo tại cụm trường), bảng \texttt{BangDiem} được phân mảnh dẫn xuất theo \texttt{HocSinh}, và \texttt{DonPhucKhao} được phân mảnh dẫn xuất theo \texttt{BangDiem} bằng phép bán kết nối ($\ltimes$):
+Với mọi $i \in \{\text{'CL'}, \text{'SD'}, \text{'HN'}\}$:
+\begin{align*}
+BangDiem_i    &= BangDiem \ltimes_{\text{BangDiem.MaHS} = \text{HocSinh}_i.\text{MaHS}} HocSinh_i \\
+DonPhucKhao_i &= DonPhucKhao \ltimes_{\text{DonPhucKhao.MaDiem} = \text{BangDiem}_i.\text{MaDiem}} BangDiem_i
+\end{align*}
+\textit{(Về mặt cài đặt vật lý ở Bài 2, cả \texttt{BangDiem\_i} và \texttt{DonPhucKhao\_i} đều lưu thuộc tính \texttt{MaTram} kèm ràng buộc \texttt{CHECK (MaTram = i)} để SQL Server tự động chặn mọi thao tác ghi nhầm mảnh.)}
+
+\subsection{Chứng minh 3 tiêu chí phân mảnh đúng}
+
+\begin{table}[H]
+\centering
+\caption{Chứng minh 3 tiêu chí đúng đắn cho các phương án phân mảnh}
+\begin{tabularx}{\textwidth}{|L{2.8cm}|Y|}
+\hline
+
+\textbf{Tiêu chí} & \textbf{Chứng minh toán học và ràng buộc thực thi} \\
+\hline
+\textbf{1. Đầy đủ} \newline (Completeness) &
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textit{Ngang nguyên thủy:} Miền giá trị của \texttt{MaTram} bị giới hạn bởi \texttt{CHECK (MaTram IN ('CL','SD','HN'))}. Do đó mọi bộ $t \in R$ ($R \in \{TruongHoc, CanBo, HocSinh\}$) đều thỏa đúng một vị từ $p_i$ và xuất hiện trong ít nhất một mảnh $R_i$.
+    \item \textit{Ngang dẫn xuất:} Do ràng buộc toàn vẹn tham chiếu (FK) \texttt{BangDiem.MaHS} $\rightarrow$ \texttt{HocSinh.MaHS} và \texttt{DonPhucKhao.MaDiem} $\rightarrow$ \texttt{BangDiem.MaDiem}, mọi bộ của \texttt{BangDiem} và \texttt{DonPhucKhao} đều khớp với đúng một mảnh chủ nên không bị sót dòng nào.
+    \item \textit{Dọc:} Tập thuộc tính của $HocSinh\_HocVu_i$ hợp với $HocSinh\_LienHe_i$ chứa đủ 100\% thuộc tính của $HocSinh_i$.
+\end{itemize} \\
+\hline
+\textbf{2. Tái tạo được} \newline (Reconstruction) &
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textit{Tái tạo mảnh dọc (phép kết nối tự nhiên $\bowtie$ theo khóa chính \texttt{MaHS}):}
+    \[
+    HocSinh_i = HocSinh\_HocVu_i \bowtie_{\text{MaHS}} HocSinh\_LienHe_i
+    \]
+    \item \textit{Tái tạo bảng toàn cục từ các mảnh ngang (phép hợp $\cup$):}
+    {\small
+    \begin{align*}
+    HocSinh &= \bigcup_{i \in \{\text{CL, SD, HN}\}} \big(HocSinh\_HocVu_i \bowtie_{\text{MaHS}} HocSinh\_LienHe_i\big) \\
+    BangDiem &= BangDiem_{CL} \cup BangDiem_{SD} \cup BangDiem_{HN} \\
+    DonPhucKhao &= DonPhucKhao_{CL} \cup DonPhucKhao_{SD} \cup DonPhucKhao_{HN}
+    \end{align*}
+    }
+    (Tương tự cho \texttt{TruongHoc} và \texttt{CanBo}. Trong SQL Server được cài đặt bằng View \texttt{UNION ALL} kết hợp \texttt{INNER JOIN}.)
+\end{itemize} \\
+\hline
+\textbf{3. Tách biệt} \newline (Disjointness) &
+\begin{itemize}[leftmargin=*, nosep]
+    \item \textit{Ngang nguyên thủy \& dẫn xuất:} Các vị từ $p_1, p_2, p_3$ loại trừ lẫn nhau ($p_i \land p_j = \text{False}, \forall i \neq j$). Do đó $R_i \cap R_j = \emptyset$ với mọi $i \neq j$. Ràng buộc \texttt{CHECK (MaTram = 'CL'/'SD'/'HN')} tại từng trạm đảm bảo vật lý không một dòng nào nằm nhầm hoặc trùng lặp ở hai trạm.
+    \item \textit{Dọc:} Hai mảnh $HocSinh\_HocVu_i$ và $HocSinh\_LienHe_i$ chỉ giao nhau trên tập thuộc tính khóa (\texttt{MaHS}, \texttt{MaTram}); mọi thuộc tính không khóa còn lại hoàn toàn tách biệt:
+    {\small
+    \[
+    \text{Attr}(HocSinh\_HocVu_i) \cap \text{Attr}(HocSinh\_LienHe_i) = \{\text{MaHS}, \text{MaTram}\}
+    \]
+    }
+\end{itemize} \\
+\hline
+\end{tabularx}
+\end{table}
+
+% ==================== PHẦN 5 ====================
+\newpage
+\section{Bảng cấp phát dữ liệu và Sơ đồ trạm -- mảnh}
+
+\subsection{Bảng cấp phát dữ liệu cho 3 trạm}
+Ký hiệu: \textbf{Gốc} = Mảnh chính lưu tại trạm; \textbf{Pub} = Bản gốc phát nhân bản (Publisher); \textbf{Sub} = Bản sao nhận đồng bộ (Subscriber); \textbf{--} = Không lưu tại trạm.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Bảng cấp phát các mảnh dữ liệu lên 3 máy chủ thực tế}
+\begin{tabularx}{\textwidth}{|L{3.2cm}|C{1.4cm}|C{1.2cm}|C{1.2cm}|L{2.2cm}|Y|}
+\hline
+
+\textbf{Bảng / Mảnh} & \textbf{Trạm 1 (CL -- Sở)} & \textbf{Trạm 2 (SD)} & \textbf{Trạm 3 (HN)} & \textbf{Chiến lược} & \textbf{Lý do đặt và nhân bản} \\
+\hline
+\texttt{MonHoc} & \textbf{Pub} & \textbf{Sub} & \textbf{Sub} & Nhân bản toàn phần & Danh mục dùng chung, ít thay đổi, cả 3 trạm đều đọc thường xuyên để xem/nhập điểm; nhân bản giúp truy xuất cục bộ nhanh, không cần gọi qua mạng. \\
+\hline
+\texttt{NhatKyPheDuyet} & \textbf{Gốc} & -- & -- & Tập trung tại Sở & Là sổ cái giám sát toàn tỉnh chống sửa điểm không phép; đặt duy nhất tại Sở để kiểm soát khóa \texttt{UNIQUE(MaDon)} và đối soát tập trung. \\
+\hline
+\texttt{TruongHoc\_i} & \texttt{CL} & \texttt{SD} & \texttt{HN} & Phân mảnh ngang & Mỗi cụm chỉ quản lý các trường thuộc địa bàn mình. \\
+\hline
+\texttt{CanBo\_i} & \texttt{CL} & \texttt{SD} & \texttt{HN} & Phân mảnh ngang & Cán bộ/giáo vụ làm việc trực tiếp tại trạm nào thì lưu tại trạm đó. \\
+\hline
+\texttt{HocSinh\_HocVu\_i} & \texttt{CL} & \texttt{SD} & \texttt{HN} & Ngang + Dọc & Dữ liệu học vụ được truy vấn nhiều nhất tại cụm trường nơi học sinh theo học; tách dọc giúp giảm kích thước dòng đọc. \\
+\hline
+\texttt{HocSinh\_LienHe\_i} & \texttt{CL} & \texttt{SD} & \texttt{HN} & Ngang + Dọc & Thông tin CCCD, SĐT phụ huynh ít dùng hơn, tách riêng để tối ưu I/O và phân quyền bảo mật. \\
+\hline
+\texttt{BangDiem\_i} & \texttt{CL} & \texttt{SD} & \texttt{HN} & Ngang dẫn xuất & Đặt cùng trạm với \texttt{HocSinh\_i} để xem điểm, sửa điểm cục bộ nhanh, tránh join qua mạng. \\
+\hline
+\texttt{DonPhucKhao\_i} & \texttt{CL} & \texttt{SD} & \texttt{HN} & Ngang dẫn xuất & Học sinh nộp và tra cứu đơn ngay tại cụm trường; khi duyệt mới mở 2PC ghi nhật ký về Sở. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Sơ đồ kiến trúc 3 trạm phân tán và cấp phát mảnh dữ liệu}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    site/.style={
+        rectangle, draw=#1, very thick, rounded corners=4pt,
+        fill=#1!6, text width=4.6cm, align=left, font=\scriptsize,
+        inner sep=6pt
+    },
+    vpn/.style={
+        ellipse, draw=primaryBlue, dashed, thick, fill=lightBlue,
+        align=center, font=\scriptsize\bfseries, inner sep=5pt
+    },
+    linkarrow/.style={<->, >=Stealth, thick, primaryBlue},
+    replarrow/.style={->, >=Stealth, thick, dashed, accentGreen}
+]
+    % Trạm 1 - Sở GD&ĐT + Cao Lãnh (ở trên giữa)
+    \node[site=accentOrange, text width=6.6cm] (t1) at (0, 5.1) {
+        \centering\textbf{\color{accentOrange}TRẠM 1: CAO LÃNH -- SỞ GD\&ĐT (TRỤ SỞ)}\\[2pt]
+        \raggedright
+        \textbf{Máy chủ:} \texttt{TRAM1-CL\textbackslash CL} (Cổng 1433 -- SQL Developer)\\
+        \rule{6.4cm}{0.3pt}\\
+        $\bullet$ \textbf{Tập trung Sở:} \texttt{NhatKyPheDuyet} (\texttt{UNIQUE(MaDon)})\\
+        $\bullet$ \textbf{Publisher:} \texttt{MonHoc} (Bản gốc phát nhân bản)\\
+        $\bullet$ \textbf{Mảnh CL:} \texttt{TruongHoc\_CL}, \texttt{CanBo\_CL},\\
+        \hspace{0.4cm}\texttt{HocSinh\_HocVu\_CL}, \texttt{HocSinh\_LienHe\_CL},\\
+        \hspace{0.4cm}\texttt{BangDiem\_CL}, \texttt{DonPhucKhao\_CL}\\
+        $\bullet$ \textbf{View toàn tỉnh} \& Đối soát nhất quán
+    };
+
+    % Đám mây LAN/VPN ở giữa
+    \node[vpn] (vpn) at (0, 1.1) {Mạng cục bộ LAN/VPN\\(TCP 1433 $\cdot$ Browser 1434 $\cdot$ MSDTC 2PC)};
+
+    % Trạm 2 - Sa Đéc (dưới trái)
+    \node[site=primaryBlue, text width=4.3cm] (t2) at (-4.5, -2.6) {
+        \centering\textbf{\color{primaryBlue}TRẠM 2: CỤM SA ĐÉC}\\[2pt]
+        \raggedright
+        \textbf{Máy chủ:} \texttt{TRAM2-SD\textbackslash SD}\\
+        \rule{4.2cm}{0.3pt}\\
+        $\bullet$ \textbf{Subscriber:} \texttt{MonHoc} (Bản sao)\\
+        $\bullet$ \textbf{Mảnh SD:} \texttt{TruongHoc\_SD},\\
+        \hspace{0.3cm}\texttt{CanBo\_SD}, \texttt{HocSinh\_HocVu\_SD},\\
+        \hspace{0.3cm}\texttt{HocSinh\_LienHe\_SD},\\
+        \hspace{0.3cm}\texttt{BangDiem\_SD}, \texttt{DonPhucKhao\_SD}\\
+        $\bullet$ \texttt{sp\_PheDuyetPhucKhao\_SuaDiem}
+    };
+
+    % Trạm 3 - Hồng Ngự (dưới phải)
+    \node[site=primaryBlue, text width=4.3cm] (t3) at (4.5, -2.6) {
+        \centering\textbf{\color{primaryBlue}TRẠM 3: CỤM HỒNG NGỰ}\\[2pt]
+        \raggedright
+        \textbf{Máy chủ:} \texttt{TRAM3-HN\textbackslash HN}\\
+        \rule{4.2cm}{0.3pt}\\
+        $\bullet$ \textbf{Subscriber:} \texttt{MonHoc} (Bản sao)\\
+        $\bullet$ \textbf{Mảnh HN:} \texttt{TruongHoc\_HN},\\
+        \hspace{0.3cm}\texttt{CanBo\_HN}, \texttt{HocSinh\_HocVu\_HN},\\
+        \hspace{0.3cm}\texttt{HocSinh\_LienHe\_HN},\\
+        \hspace{0.3cm}\texttt{BangDiem\_HN}, \texttt{DonPhucKhao\_HN}\\
+        $\bullet$ \texttt{sp\_PheDuyetPhucKhao\_SuaDiem}
+    };
+
+    % Kết nối Linked Server & MSDTC qua VPN
+    \draw[linkarrow] (t1.south) -- node[right, font=\tiny, text=primaryBlue]{Linked Server + 2PC} (vpn.north);
+    \draw[linkarrow] (vpn.south west) -- node[left, font=\tiny, text=primaryBlue, align=right]{Linked Server\\MSDTC 2PC} (t2.north east);
+    \draw[linkarrow] (vpn.south east) -- node[right, font=\tiny, text=primaryBlue, align=left]{Linked Server\\MSDTC 2PC} (t3.north west);
+    \draw[linkarrow] (t2.east) -- node[below, font=\tiny, text=primaryBlue, align=center]{Linked Server\\\texttt{LINK\_HN} $\leftrightarrow$ \texttt{LINK\_SD}} (t3.west);
+
+    % Luồng Replication MonHoc
+    \draw[replarrow] (t1.west) to[out=190, in=100] node[left, font=\tiny, text=accentGreen, align=right]{Replication\\\texttt{MonHoc}} (t2.north west);
+    \draw[replarrow] (t1.east) to[out=-10, in=80] node[right, font=\tiny, text=accentGreen, align=left]{Replication\\\texttt{MonHoc}} (t3.north east);
+\end{tikzpicture}
+\caption{Sơ đồ 3 trạm phân tán qua mạng LAN/VPN, cấp phát mảnh dữ liệu, Replication và giao tác 2PC}
+\end{figure}
+
+% ==================== PHẦN 6 ====================
+\section{Phạm vi kế thừa từ chương trình mẫu và Phần tự thiết kế}
+
+Nhằm tuân thủ quy định minh bạch của môn học, Nhóm 9 xác định rõ:
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Phần tham khảo/dùng lại từ chương trình mẫu \texttt{BanVePhanTan\_v2}:} Quy trình cài đặt SQL Server Developer, cấu trúc câu lệnh cấu hình Linked Server và MSDTC, mẫu tổ chức lớp kết nối \texttt{KetNoi.cs} và cơ chế đọc chuỗi kết nối từ tệp cấu hình ngoài \texttt{CauHinhTram.json}.
+    \item \textbf{Phần Nhóm 9 tự phân tích và xây dựng hoàn toàn mới:} Toàn bộ lược đồ 7 bảng của Miền B, phương án phân mảnh kết hợp (ngang nguyên thủy + ngang dẫn xuất + dọc), ràng buộc \texttt{CHECK} theo 3 cụm trường Đồng Tháp, thủ tục giao tác phân tán \texttt{sp\_PheDuyetPhucKhao\_SuaDiem}, cơ chế kiểm tra đối soát nhật ký tại Sở, giao diện C\# WinForms và bộ kịch bản kiểm thử trên 3 máy thật qua LAN/VPN.
+\end{itemize}
+
+\end{document}

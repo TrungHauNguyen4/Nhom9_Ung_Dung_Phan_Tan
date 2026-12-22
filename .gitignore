@@ -1,0 +1,30 @@
+# LaTeX build artifacts (keep .tex and .pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# .NET / C# build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+PhatHanh/
+
+# Office temporary lock files
+~$*
+
+# OS files
+Thumbs.db
+.DS_Store
